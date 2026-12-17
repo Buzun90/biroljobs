@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import navData from "@data/navData.json";
+import CTA from "@components/CTA.astro";
+
+const diensten = navData
+  .find((entry) => entry.key === "Diensten")
+  ?.children.filter((child) => child.url !== "/diensten/") ?? [];
+---
+
+<BaseLayout
+  title="Diensten"
+  description="Overzicht van Elementjob-diensten: onderhoud van klimaattechniek, elektrotechniek, reiniging en legionellabeheer in de Randstad."
+>
+  <section id="diensten-overzicht">
+    <div class="cs-container">
+      <div class="cs-content">
+        <h1 class="cs-title">Onze diensten</h1>
+        <p>
+          Elementjob onderhoudt klimaattechniek, elektrotechniek en industriële installaties voor de utiliteitsbouw. Kies een dienst voor de details.
+        </p>
+        <ul class="cs-list">
+          {diensten.map((dienst) => (
+            <li>
+              <a href={dienst.url}>{dienst.key}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <CTA />
+</BaseLayout>
+
+<style>
+  #diensten-overzicht {
+    padding: var(--sectionPadding);
+    background-color: #fff;
+  }
+  #diensten-overzicht .cs-container {
+    width: 100%;
+    max-width: 80rem;
+    margin: auto;
+  }
+  #diensten-overzicht .cs-content {
+    max-width: 46.125rem;
+  }
+  #diensten-overzicht .cs-title {
+    font-size: var(--headerFontSize);
+    font-weight: 900;
+    line-height: 1.2em;
+    margin: 0 0 1rem 0;
+    color: var(--headerColor);
+  }
+  #diensten-overzicht p {
+    font-size: var(--bodyFontSize);
+    line-height: 1.5em;
+    margin: 0 0 1.5rem 0;
+    color: var(--bodyTextColor);
+  }
+  #diensten-overzicht .cs-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.75rem 1.5rem;
+  }
+  #diensten-overzicht .cs-list a {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  body.dark-mode #diensten-overzicht {
+    background-color: var(--dark);
+  }
+  body.dark-mode #diensten-overzicht .cs-title,
+  body.dark-mode #diensten-overzicht p {
+    color: var(--bodyTextColorWhite);
+  }
+</style>

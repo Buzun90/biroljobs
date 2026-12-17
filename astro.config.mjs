@@ -7,6 +7,7 @@ import icon from "astro-icon";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://elementjob.com",
   integrations: [icon(), partytown(), pagefind(), react()],
   alias: {
     '@images': '/src/assets/images',

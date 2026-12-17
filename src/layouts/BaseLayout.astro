@@ -7,11 +7,38 @@ import CookieConsent from "@components/CookieConsent.astro";
 import "@styles/root.less";
 import "@styles/dark.less";
 
-const {description, title} = Astro.props;
+const {description, title, noindex = false} = Astro.props;
+const canonical = `https://${client.domain}${Astro.url.pathname}`;
+const ogImage = `https://${client.domain}/assets/images/logo-small.png`;
+const schema = {
+    "@context": "https://schema.org",
+    "@type": "HVACBusiness",
+    "name": "Elementjob",
+    "url": `https://${client.domain}/`,
+    "logo": `https://${client.domain}/assets/images/logo.png`,
+    "image": `https://${client.domain}/assets/images/logo.png`,
+    "description": "Professioneel onderhoud van klimaattechniek, elektrotechniek en industriële installaties in de Randstad.",
+    "telephone": "+31640224333",
+    "email": client.email,
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": client.address.lineOne,
+        "addressLocality": client.address.city,
+        "addressRegion": client.address.state,
+        "postalCode": client.address.zip,
+        "addressCountry": "NL"
+    },
+    "areaServed": ["Noord-Holland", "Zuid-Holland", "Randstad"],
+    "sameAs": [
+        "https://www.facebook.com/ElementJob",
+        "https://www.instagram.com/elementjob",
+        "https://www.linkedin.com/company/elementjob"
+    ]
+};
 
 ---
 <!-- A fully fleshed-out <head>, dynamically changing based on client.json and the page front matter -->
-<html lang="en">
+<html lang="nl">
     <head>
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-EB3CXX0R70"></script>
@@ -31,16 +58,18 @@ const {description, title} = Astro.props;
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content={description}>
-        <meta name="keywords" content="">
-        <link rel="canonical" href={`https://${client.domain}${Astro.url.pathname}`}>
+        {noindex && <meta name="robots" content="noindex, nofollow" />}
+        <link rel="canonical" href={canonical}>
 
         <!--Social Media Display-->
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`https://${client.domain}${Astro.url.pathname}`} />
-        <meta property="og:image" content="/assets/images/logo-small.png" />
-        <meta property="og:image:secure_url" content="/assets/images/logo-small.png" />
+        <meta property="og:locale" content="nl_NL" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:secure_url" content={ogImage} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
 
         <!--Favicons-->
         <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
@@ -92,7 +121,7 @@ const {description, title} = Astro.props;
     </head>
     <body>
         <!--Screen reader skip main nav-->
-        <a class="skip" aria-label="skip to main content" href="#main">Click To Skip To Main Content</a>
+        <a class="skip" href="#main">Ga naar de inhoud</a>
 
         <Header />
         <main id="main">

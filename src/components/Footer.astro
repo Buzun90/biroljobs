@@ -30,7 +30,7 @@ const currentYear = getCurrentYear()
       <div class="lists">
         <ul>
           <li>
-            <h2>Informatie</h2>
+            <h3>Informatie</h3>
           </li>
           <li>
             <a href="/">Home</a>
@@ -39,7 +39,7 @@ const currentYear = getCurrentYear()
             <a href="/about">Over Ons</a>
           </li>
           <li>
-            <a href="/projects">Projecten</a>
+            <a href="/diensten/">Diensten</a>
           </li>
           <li>
             <a href="/contact">Contact</a>
@@ -47,12 +47,11 @@ const currentYear = getCurrentYear()
         </ul>
         <ul>
           <li>
-            <h2>Contact</h2>
+            <h3>Contact</h3>
           </li>
           <li>
             <a href="/contact">
               {client.address.lineOne}<br />
-              {client.address.lineTwo}<br />
               {client.address.city}
               {client.address.state}
               {client.address.zip}
@@ -168,7 +167,7 @@ const currentYear = getCurrentYear()
               }
             }
           }
-          h2 {
+          h3 {
             font-size: (18/16rem);
             font-weight: bold;
             line-height: 21/18em;
