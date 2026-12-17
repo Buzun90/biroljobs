@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import warmtewisselaar from "../../assets/images/diensten/Warmtewisselaar.png";
 ---
 
 <BaseLayout title="Warmtewisselaar Onderhoud & Service | Industriële Koeltechniek" description="Specialist in onderhoud en reiniging van warmtewisselaars. Maximaliseer de efficiëntie van uw warmtewisselaars met professioneel onderhoud en preventieve service.">
@@ -38,10 +39,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <div class="cs-image-group">
                 <picture class="cs-picture">
                     <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="https://placehold.co/600x400?text=warmtewisselaar">
+                    <source media="(max-width: 600px)" srcset={warmtewisselaar.src}>
                     <!--Tablet and above Image-->
-                    <source media="(min-width: 601px)" srcset="https://placehold.co/600x400?text=warmtewisselaar">
-                    <img decoding="async" src="https://placehold.co/600x400?text=warmtewisselaar" alt="Professioneel onderhoud en reiniging van warmtewisselaars door Elementjob" width="542" height="520" aria-hidden="true">
+                    <source media="(min-width: 601px)" srcset={warmtewisselaar.src}>
+                    <img decoding="async" src={warmtewisselaar.src} alt="Warmtewisselaar met lamellen en koperen leidingen" width="542" height="520">
                 </picture>
             </div>
         </div>

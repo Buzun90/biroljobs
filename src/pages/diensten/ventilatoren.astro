@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ventilatoren from "../../assets/images/diensten/Ventilatoren.jpg";
 ---
 
 <BaseLayout title="Onderhoud Ventilatoren | Industriële Ventilatie" description="Specialist in onderhoud en reparatie van industriële ventilatoren. Optimaliseer de prestaties en energiezuinigheid van uw ventilatiesystemen met professioneel onderhoud.">
@@ -34,10 +35,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <div class="cs-image-group">
                 <picture class="cs-picture">
                     <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="https://placehold.co/600x400?text=ventilatoren">
+                    <source media="(max-width: 600px)" srcset={ventilatoren.src}>
                     <!--Tablet and above Image-->
-                    <source media="(min-width: 601px)" srcset="https://placehold.co/600x400?text=ventilatoren">
-                    <img decoding="async" src="https://placehold.co/600x400?text=ventilatoren" alt="Professioneel onderhoud van industriële ventilatoren door Elementjob" width="542" height="520" aria-hidden="true">
+                    <source media="(min-width: 601px)" srcset={ventilatoren.src}>
+                    <img decoding="async" src={ventilatoren.src} alt="Onderhoud aan ventilatie op hoogte in een bedrijfsruimte" width="542" height="520">
                 </picture>
             </div>
         </div>

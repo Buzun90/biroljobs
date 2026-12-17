@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import machinekamer from "../../assets/images/diensten/Machinekamer.jpeg";
 ---
 
 <BaseLayout title="Machinekamer Reiniging | Industriële Schoonmaak" description="Professionele reiniging van machinekamers voor optimale prestaties en veiligheid. Specialist in industriële schoonmaak van technische ruimtes en installaties.">
@@ -34,10 +35,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <div class="cs-image-group">
                 <picture class="cs-picture">
                     <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="https://placehold.co/600x400?text=machinekamer">
+                    <source media="(max-width: 600px)" srcset={machinekamer.src}>
                     <!--Tablet and above Image-->
-                    <source media="(min-width: 601px)" srcset="https://placehold.co/600x400?text=machinekamer">
-                    <img decoding="async" src="https://placehold.co/600x400?text=machinekamer" alt="Professionele reiniging van machinekamers en technische ruimtes door Elementjob" width="542" height="520" aria-hidden="true">
+                    <source media="(min-width: 601px)" srcset={machinekamer.src}>
+                    <img decoding="async" src={machinekamer.src} alt="Technische ruimte en machinekamer van Elementjob" width="542" height="520">
                 </picture>
             </div>
         </div>
